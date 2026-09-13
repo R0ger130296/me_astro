@@ -90,6 +90,8 @@ Errores: 400 validación, 401 sesión inválida, 403 permisos, 409 slug repetido
 
 ## Producción
 
+**Vercel con frontend y API en el mismo despliegue:** sigue [docs/vercel.md](vercel.md). La opción Docker descrita a continuación sigue disponible para alojar la API como servicio separado.
+
 1. Usa PostgreSQL con credenciales propias y TLS según el proveedor. Ejecuta migraciones como paso de release antes de iniciar la API. No compartas la cuenta de la base de Keycloak.
 2. Construye `backend/Dockerfile` con `backend/` como contexto. Configura `DATABASE_URL`, `KEYCLOAK_ISSUER`, `KEYCLOAK_AUDIENCE`, `CORS_ORIGINS`, `PORT` y `NODE_ENV=production`. Expón API y Keycloak mediante HTTPS. No se confía por defecto en cabeceras de proxy del cliente.
 3. En Keycloak sustituye las URLs locales por el dominio exacto: redirect `/admin/`, web origin y post logout redirect `/admin/`. Mantén PKCE S256 y roles explícitos. Configura SMTP para recuperar contraseñas y MFA según tu política.

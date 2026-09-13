@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
-const origins = ['PUBLIC_API_URL', 'PUBLIC_KEYCLOAK_URL'].map((key) => {
+const origins = ['PUBLIC_KEYCLOAK_URL', ...(process.env.PUBLIC_API_URL && process.env.PUBLIC_API_URL !== '/api/v1' ? ['PUBLIC_API_URL'] : [])].map((key) => {
   if (!process.env[key]) throw new Error(`${key} is required`);
   const url = new URL(process.env[key]);
   if (url.protocol !== 'https:') throw new Error(`${key} must use HTTPS for Vercel`);

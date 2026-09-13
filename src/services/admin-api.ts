@@ -4,8 +4,8 @@ export function createAdminSession() {
   const url = import.meta.env.PUBLIC_KEYCLOAK_URL;
   const realm = import.meta.env.PUBLIC_KEYCLOAK_REALM;
   const clientId = import.meta.env.PUBLIC_KEYCLOAK_CLIENT_ID;
-  const api = import.meta.env.PUBLIC_API_URL;
-  if (!url || !realm || !clientId || !api) throw new Error('Configura las variables PUBLIC_KEYCLOAK_* y PUBLIC_API_URL para habilitar la administración.');
+  const api = import.meta.env.PUBLIC_API_URL || '/api/v1';
+  if (!url || !realm || !clientId) throw new Error('Configura las variables PUBLIC_KEYCLOAK_* para habilitar la administración.');
   const keycloak = new Keycloak({ url, realm, clientId });
   async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     try { await keycloak.updateToken(30); }

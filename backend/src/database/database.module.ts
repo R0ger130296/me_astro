@@ -4,7 +4,7 @@ import { configuration } from '../config';
 
 @Injectable()
 export class Database extends Pool implements OnModuleDestroy {
-  constructor() { super({ connectionString: configuration().databaseUrl, max: 10, connectionTimeoutMillis: 5000, statement_timeout: 10000 }); }
+  constructor() { super({ connectionString: configuration().databaseUrl, max: 3, idleTimeoutMillis: 5000, allowExitOnIdle: true, connectionTimeoutMillis: 5000, statement_timeout: 10000 }); }
   async onModuleDestroy() { await this.end(); }
 }
 

@@ -1,8 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
-  "installCommand": "npm ci",
-  "buildCommand": "npm run quality",
+  "installCommand": "npm ci && npm --prefix backend ci",
+  "buildCommand": "npm run vercel-build",
+  "functions": {
+    "api/[...path].js": {
+      "maxDuration": 30,
+      "includeFiles": "backend/dist/**"
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",

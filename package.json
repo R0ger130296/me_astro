@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --test tests/**/*.test.mjs",
-    "quality": "npm run test && npm run check && npm run build"
+    "quality": "npm run test && npm run check && npm run build",
+    "vercel-build": "npm --prefix backend run build && npm run quality"
   },
   "dependencies": {
     "@astrojs/check": "0.9.10",

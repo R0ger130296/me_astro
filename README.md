@@ -6,6 +6,8 @@ Sitio público: <https://me-astro-alpha.vercel.app>
 
 ## Backend y administración
 
+Para desplegar frontend y backend juntos, sigue [la guía de Vercel](docs/vercel.md). La API se publica bajo `/api/v1`; PostgreSQL y Keycloak necesitan alojamiento accesible desde Vercel.
+
 Incluye API NestJS en `backend/`, PostgreSQL y administración de proyectos en `/admin/` con Keycloak. Consulta [la guía de instalación, arquitectura y despliegue](docs/administracion.md). Los cambios publicados se incorporan al sitio estático en el siguiente despliegue.
 
 ## Comandos

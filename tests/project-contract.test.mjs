@@ -60,7 +60,7 @@ test('deployment is static and does not use Astro DB', async () => {
   ]);
   assert.match(config, /output: 'static'/);
   assert.equal(packageJson.dependencies['@astrojs/db'], undefined);
-  assert.equal(vercel.buildCommand, 'npm run quality');
+  assert.equal(vercel.buildCommand, 'npm run vercel-build');
 });
 
 test('SEO and PWA essentials are present', async () => {
@@ -95,7 +95,7 @@ test('production configuration is reproducible and hardened', async () => {
     JSON.parse(await readFile('vercel.json', 'utf8')),
   ]);
   assert.equal(packageJson.engines.node, '24.x');
-  assert.equal(vercel.installCommand, 'npm ci');
+  assert.equal(vercel.installCommand, 'npm ci && npm --prefix backend ci');
   for (const version of Object.values(packageJson.dependencies)) {
     assert.doesNotMatch(version, /^(latest|[~^*])/);
   }
