@@ -1,12 +1,12 @@
 ---
-import { ArrowRight, Database, FileCode2, GitBranch, Rocket, ServerCog } from '@lucide/astro';
+import { ArrowRight, Database, FileCode, GitBranch, Rocket, ServerCog } from '@lucide/astro';
 
 const nodes = [
-  { label: 'index.astro', detail: 'Composición principal', icon: FileCode2 },
-  { label: 'Components', detail: 'Secciones Astro', icon: FileCode2 },
-  { label: 'portfolio.ts', detail: 'Datos tipados', icon: Database },
-  { label: 'github.ts', detail: 'Repositorios públicos', icon: GitBranch },
-  { label: 'Vercel', detail: 'Build estático + deploy', icon: Rocket },
+  { label: 'index.astro', detail: 'Composición principal', icon: FileCode },
+  { label: 'Astro Islands', detail: 'Componentes interactivos', icon: FileCode },
+  { label: 'portfolio.ts', detail: 'Datos de dominio tipados', icon: Database },
+  { label: 'github.ts', detail: 'Repositorios en build', icon: GitBranch },
+  { label: 'Vercel Edge', detail: 'Build estático + CDN', icon: Rocket },
 ] as const;
 ---
 <section id="arquitectura-portfolio" class="section shell portfolio-architecture" data-dev-label="PortfolioArchitecture.astro">

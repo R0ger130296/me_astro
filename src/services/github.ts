@@ -21,6 +21,16 @@ const fallbackRepos: GitHubRepo[] = [
     updated_at: '2026-01-01T00:00:00.000Z',
   },
   {
+    name: 'allkaraoke',
+    html_url: 'https://github.com/R0ger130296/allkaraoke',
+    homepage: null,
+    description: 'Plataforma web de karaoke en tiempo real con React 19, Cloudflare y PartyKit.',
+    language: 'TypeScript',
+    stargazers_count: 0,
+    forks_count: 0,
+    updated_at: '2026-03-01T00:00:00.000Z',
+  },
+  {
     name: 'me_astro',
     html_url: 'https://github.com/R0ger130296/me_astro',
     homepage: 'https://rogercedeno.dev',

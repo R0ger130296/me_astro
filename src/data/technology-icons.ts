@@ -28,6 +28,21 @@ const technologyIconKeys: Record<string, string> = {
   'Spring Boot': 'siSpringboot',
   MongoDB: 'siMongodb',
   Vercel: 'siVercel',
+  Cloudflare: 'siCloudflare',
+  Keycloak: 'siKeycloak',
+  Python: 'siPython',
+  'Next.js': 'siNextdotjs',
+  Vitest: 'siVitest',
+  PostgreSQL: 'siPostgresql',
+  Redis: 'siRedis',
+  Linux: 'siLinux',
+  'GitHub Actions': 'siGithubactions',
+  GitLab: 'siGitlab',
+  'GitLab CI': 'siGitlab',
+  RabbitMQ: 'siRabbitmq',
+  PWA: 'siPwa',
+  WebRTC: 'siWebrtc',
+  Storybook: 'siStorybook',
 };
 
 export function getTechnologyIcon(name: string): SimpleIcon | undefined {

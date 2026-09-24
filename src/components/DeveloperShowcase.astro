@@ -1,34 +1,39 @@
 ---
-import { Braces, CheckCircle2, CircuitBoard, Eye, Network, Play, Route, TerminalSquare } from '@lucide/astro';
+import { Braces, CircleCheck, CircuitBoard, Eye, Network, Play, Route, SquareTerminal } from '@lucide/astro';
 
 const codeTabs = [
   {
     id: 'frontend',
     label: 'Frontend',
-    file: 'ProductCard.tsx',
-    language: 'tsx',
-    explanation: 'La UI expresa estados del producto; la lógica de negocio vive fuera del componente.',
+    file: 'useRoomSync.ts',
+    language: 'typescript',
+    explanation: 'Sincronización en tiempo real sobre edge computing con PartyKit y WebSockets, desacoplando la UI de la capa de transporte.',
     lines: [
-      'type Props = { project: Project };',
-      '',
-      'export function ProductCard({ project }: Props) {',
-      '  const state = useProjectState(project.id);',
-      '  return <Card project={project} state={state} />;',
+      'export function useRoomSync(roomId: string) {',
+      '  const [state, setState] = useState<RoomState>();',
+      '  const socket = usePartySocket({',
+      '    room: roomId,',
+      '    onMessage: (msg) => setState(JSON.parse(msg.data)),',
+      '  });',
+      '  return { state, sendAction: socket.send };',
       '}',
     ],
   },
   {
     id: 'backend',
     label: 'Backend',
-    file: 'OrdersEndpoint.cs',
+    file: 'CreateOrderHandler.cs',
     language: 'csharp',
-    explanation: 'Endpoints pequeños, dominio explícito y persistencia tratada como detalle de infraestructura.',
+    explanation: 'Clean Architecture en .NET 8: casos de uso modelados con MediatR, validación de pipeline y dominio puro desacoplado.',
     lines: [
-      'var order = await repository.GetAsync(id);',
-      'order.AssignTechnician(technicianId);',
-      '',
-      'await unitOfWork.SaveChangesAsync();',
-      'return Results.Ok(order);',
+      'public class CreateOrderHandler : IRequestHandler<CreateOrderCmd, Result<Guid>> {',
+      '  public async Task<Result<Guid>> Handle(CreateOrderCmd cmd, CancellationToken ct) {',
+      '    var order = Order.Create(cmd.Customer, cmd.BrandId);',
+      '    await _orders.AddAsync(order, ct);',
+      '    await _unitOfWork.CommitAsync(ct);',
+      '    return Result.Success(order.Id);',
+      '  }',
+      '}',
     ],
   },
   {
@@ -36,35 +41,36 @@ const codeTabs = [
     label: 'Mobile',
     file: 'useOfflineSync.ts',
     language: 'typescript',
-    explanation: 'La conectividad es un estado del producto, no una excepción que el usuario deba resolver.',
+    explanation: 'La conectividad es un estado del producto: cola de sincronización resiliente para escenarios offline y reconexión limpia.',
     lines: [
-      'const pending = await queue.pending();',
-      'if (!network.online) return pending;',
+      'const pending = await syncQueue.getPending();',
+      'if (!network.isOnline) return pending;',
       '',
-      'await sync(pending);',
-      'return queue.clearSynced();',
+      'await syncClient.pushMutations(pending);',
+      'return syncQueue.markCompleted(pending.ids);',
     ],
   },
   {
     id: 'cloud',
-    label: 'Cloud',
-    file: 'deploy.yml',
+    label: 'Cloud & CI/CD',
+    file: 'quality-gate.yml',
     language: 'yaml',
-    explanation: 'La entrega forma parte de la arquitectura: build reproducible, validación y despliegue automático.',
+    explanation: 'Pipeline de calidad automatizado: linting con Oxc, tipado estricto, pruebas unitarias y E2E antes del despliegue reproducible.',
     lines: [
-      'steps:',
-      '  - run: npm ci',
-      '  - run: npm test',
-      '  - run: npm run build',
-      '  - deploy: production',
+      '- name: Quality Gates',
+      '  run: |',
+      '    npx oxlint --deny-warnings',
+      '    npm run typecheck',
+      '    npm run test:coverage',
+      '    npx playwright test',
     ],
   },
 ] as const;
 
 const thinking = [
-  { number: '01', title: 'Understand', icon: Eye, copy: 'Primero reduzco ambigüedad: usuario, contexto, restricción y resultado esperado.', detail: 'Problem → Context → Success' },
-  { number: '02', title: 'Architect', icon: Network, copy: 'Diseño contratos y límites antes de repartir tecnologías por capas.', detail: 'UI → API → Domain → Data' },
-  { number: '03', title: 'Ship', icon: Play, copy: 'Entrego en incrementos observables, medibles y fáciles de corregir.', detail: 'Build → Verify → Deploy → Learn' },
+  { number: '01', title: 'Understand', icon: Eye, copy: 'Primero reduzco ambigüedad: comprender al usuario, contexto de negocio, restricciones y definición clara de éxito.', detail: 'Problem → Context → Success' },
+  { number: '02', title: 'Architect', icon: Network, copy: 'Diseño límites limpios y contratos tipados antes de repartir tecnologías por capas (KISS & YAGNI).', detail: 'UI → API → Domain Core → Data' },
+  { number: '03', title: 'Ship & Verify', icon: Play, copy: 'Entrego en incrementos verificables con pruebas automatizadas, observabilidad y despliegues reproducibles.', detail: 'Test → Build → Deploy → Learn' },
 ] as const;
 ---
 <section id="codigo" class="section developer-showcase" data-dev-label="DeveloperShowcase.astro">
@@ -76,13 +82,13 @@ const thinking = [
 
     <div class="live-code-layout reveal">
       <div class="live-code-copy">
-        <span class="engineering-badge"><TerminalSquare size={16} />Live code</span>
+        <span class="engineering-badge"><SquareTerminal size={16} />Live code</span>
         <h3>Una misma filosofía en distintas capas.</h3>
         <p data-code-explanation>{codeTabs[0].explanation}</p>
         <div class="code-tabs" role="tablist" aria-label="Seleccionar capa técnica">
           {codeTabs.map((tab, index) => <button type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} class:list={['code-tab', index === 0 && 'active']} data-code-tab={tab.id}>{tab.label}</button>)}
         </div>
-        <div class="engineering-principle"><CheckCircle2 size={17} /><span>Objetivo: que el sistema sea fácil de entender mañana, no solo que funcione hoy.</span></div>
+        <div class="engineering-principle"><CircleCheck size={17} /><span>Objetivo: que el sistema sea fácil de entender mañana, no solo que funcione hoy.</span></div>
       </div>
 
       <div class="code-window live-code-window" data-live-code-window>
@@ -107,7 +113,7 @@ const thinking = [
     </div>
 
     <div class="terminal-strip reveal" aria-label="Perfil técnico resumido">
-      <div class="terminal-title"><TerminalSquare size={17} /><span>roger@portfolio:~</span></div>
+      <div class="terminal-title"><SquareTerminal size={17} /><span>roger@portfolio:~</span></div>
       <div class="terminal-lines">
         <p><span>$</span> whoami <strong>Full Stack Developer · Product Builder</strong></p>
         <p><span>$</span> strengths <strong>Web · Mobile · Backend · Cloud</strong></p>
