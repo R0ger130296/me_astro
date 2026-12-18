@@ -10,8 +10,8 @@ const { contactHref, sectionPrefix = '', showTour = true } = Astro.props;
       <span class="brand-mark">RC</span>
       <span><strong>Roger Cedeño</strong><small>Full Stack · Product Builder</small></span>
     </a>
-    <div class="nav-links" data-nav-links>
-      <a href={`${sectionPrefix}#proyectos`}>Trabajo</a><a href={`${sectionPrefix}#trayectoria`}>Trayectoria</a><a href={`${sectionPrefix}#formacion`}>Formación</a><a href={`${sectionPrefix}#servicios`}>Capacidades</a><a href={`${sectionPrefix}#sobre-mi`}>Perfil</a><a href={`${sectionPrefix}#contacto`}>Contacto</a>
+    <div class="nav-links" id="nav-principal" data-nav-links>
+      <a href={`${sectionPrefix}#proyectos`}>Proyectos</a><a href={`${sectionPrefix}#trayectoria`}>Trayectoria</a><a href={`${sectionPrefix}#formacion`}>Formación</a><a href={`${sectionPrefix}#servicios`}>Capacidades</a><a href={`${sectionPrefix}#sobre-mi`}>Perfil</a><a class="nav-contact-link" href={`${sectionPrefix}#contacto`}>Contacto</a>
     </div>
     <div class="nav-actions">
       {showTour && <button class="tour-nav" type="button" data-tour-launch aria-label="Iniciar recorrido guiado"><Compass size={17} /><span>Recorrido</span></button>}
@@ -21,7 +21,7 @@ const { contactHref, sectionPrefix = '', showTour = true } = Astro.props;
       </button>
       <a class="nav-cv" href="/Roger-Cedeno-CV.pdf" download><span>CV</span></a>
       <a class="nav-cta" href={contactHref}><Mail size={16} />Hablemos</a>
-      <button class="menu-button" type="button" aria-label="Abrir menú" aria-expanded="false" data-menu-button><Menu size={21} /><X size={21} /></button>
+      <button class="menu-button" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-principal" data-menu-button><Menu size={21} /><X size={21} /></button>
     </div>
   </nav>
 </header>

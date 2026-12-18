@@ -5,7 +5,7 @@ import '../styles/career.css';
 import '../styles/developer-showcase.css';
 import '../styles/command-palette.css';
 import '../styles/technical-evidence.css';
-import '../styles/hero-polish.css';
+import '../styles/portfolio-ux.css';
 import AboutSection from '../components/AboutSection.astro';
 import CapabilitiesSection from '../components/CapabilitiesSection.astro';
 import CareerSection from '../components/CareerSection.astro';
@@ -57,10 +57,10 @@ const structuredData = {
     <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={`${canonical}og-image.png`} /><meta name="twitter:image:alt" content="Roger Cedeño, Full Stack Developer y Product Builder" />
     <title>{title}</title><script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body>
+  <body class="portfolio-home">
     <a class="skip-link" href="#contenido">Saltar al contenido</a><div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
     <SiteHeader contactHref={contactHref} />
-    <main id="contenido"><Hero contactHref={contactHref} /><SignalStrip languagesCount={languagesCount} /><WorkSections repositories={repositories} /><DeveloperShowcase /><PortfolioArchitecture /><CareerSection /><CertificatesSection /><TechnologyRelations /><CapabilitiesSection /><AboutSection /><ProcessSection /><ContactSection /></main>
+    <main id="contenido"><Hero /><SignalStrip languagesCount={languagesCount} /><WorkSections repositories={repositories} /><CareerSection /><CertificatesSection /><DeveloperShowcase /><PortfolioArchitecture /><TechnologyRelations /><CapabilitiesSection /><AboutSection /><ProcessSection /><ContactSection /></main>
     <SiteFooter year={year} />
     <GuidedTour />
     <CommandPalette />

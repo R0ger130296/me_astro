@@ -39,15 +39,22 @@ colorMedia.addEventListener('change', (event) => {
 
 const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-button]');
 const navigation = document.querySelector<HTMLElement>('[data-nav-links]');
-menuButton?.addEventListener('click', () => {
-  const open = menuButton.getAttribute('aria-expanded') === 'true';
-  menuButton.setAttribute('aria-expanded', String(!open));
-  navigation?.classList.toggle('open', !open);
+function setMenu(open: boolean) {
+  menuButton?.setAttribute('aria-expanded', String(open));
+  menuButton?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  navigation?.classList.toggle('open', open);
+}
+
+menuButton?.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+navigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menuButton.focus();
+  }
 });
-navigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-  menuButton?.setAttribute('aria-expanded', 'false');
-  navigation?.classList.remove('open');
-}));
+const compactNavigation = window.matchMedia('(max-width: 960px)');
+compactNavigation.addEventListener('change', () => setMenu(false));
 
 const certificateFilters = document.querySelectorAll<HTMLElement>('[data-certificate-filter]');
 const certificateCards = document.querySelectorAll<HTMLElement>('[data-certificate-card]');
